@@ -1426,3 +1426,14 @@ with st.expander("✏️ แก้ไข หรือ ลบข้อมูล�
                 delete_record(selected_id)
                 st.warning(f"🗑️ ลบข้อมูลเที่ยวบิน {rec['flight_number']} ออกจากฐานข้อมูลแล้ว")
                 st.rerun()
+
+st.markdown("""
+    <style>
+    /* ซ่อนไอคอน GitHub, ปุ่ม Share และแถบเครื่องมือด้านบนขวา */
+    [data-testid="stToolbar"] {visibility: hidden !important;}
+    .stAppDeployButton {display: none !important;}
+    #MainMenu {visibility: hidden !important;}
+    footer {visibility: hidden !important;}
+    </style>
+""", unsafe_allow_html=True)
+
