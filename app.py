@@ -1379,7 +1379,7 @@ def delete_record(record_id):
 # ==========================================
 # EDIT / DELETE SINGLE RECORD UI
 # ==========================================
-with st.expander("✏️ แก้ไข หรือ ลบข้อมูลรายเที่ยวบิน (Edit / Delete Flight Record)", expanded=False):
+with st.expander("แก้ไข หรือ ลบข้อมูลรายเที่ยวบิน (Edit / Delete Flight Record)", expanded=False):
     edit_df = load_data().sort_values('id', ascending=True).reset_index(drop=True)
     if not edit_df.empty:
         record_options = {
@@ -1427,29 +1427,17 @@ with st.expander("✏️ แก้ไข หรือ ลบข้อมูล�
                 st.warning(f"🗑️ ลบข้อมูลเที่ยวบิน {rec['flight_number']} ออกจากฐานข้อมูลแล้ว")
                 st.rerun()
 
+st.set_page_config(
+    page_title="Aviation Fleet Fuel & Emission Analytics",
+    page_icon="✈️",
+    layout="wide"
+)
+
 st.markdown("""
     <style>
-    /* ซ่อนแถบ Header ด้านบนทั้งหมด (รวมไอคอน GitHub, ปุ่ม Share, ดาว และเมนู) */
-    header[data-testid="stHeader"] {
-        display: none !important;
-    }
-    [data-testid="stToolbar"] {
-        display: none !important;
-    }
-    .stAppDeployButton {
-        display: none !important;
-    }
-    #MainMenu {
-        display: none !important;
-    }
-    footer {
-        display: none !important;
-    }
-    /* ปรับระยะขอบด้านบนให้ชิดสวยงามเมื่อซ่อน Header */
-    .block-container {
-        padding-top: 2rem !important;
-    }
+    header[data-testid="stHeader"] {display: none !important;}
+    [data-testid="stToolbar"] {display: none !important;}
+    #MainMenu {display: none !important;}
+    footer {display: none !important;}
     </style>
 """, unsafe_allow_html=True)
-
-
