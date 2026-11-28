@@ -1427,17 +1427,24 @@ with st.expander("แก้ไข หรือ ลบข้อมูลราย
                 st.warning(f"🗑️ ลบข้อมูลเที่ยวบิน {rec['flight_number']} ออกจากฐานข้อมูลแล้ว")
                 st.rerun()
 
-st.set_page_config(
-    page_title="Aviation Fleet Fuel & Emission Analytics",
-    page_icon="✈️",
-    layout="wide"
-)
-
 st.markdown("""
     <style>
-    header[data-testid="stHeader"] {display: none !important;}
-    [data-testid="stToolbar"] {display: none !important;}
-    #MainMenu {display: none !important;}
-    footer {display: none !important;}
+    /* ซ่อนแถบ Header และไอคอน GitHub ทั้งบนคอมพิวเตอร์และโทรศัพท์มือถือ */
+    header[data-testid="stHeader"],
+    [data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    .stAppDeployButton,
+    button[kind="header"],
+    #MainMenu,
+    footer {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0px !important;
+    }
+    .block-container {
+        padding-top: 1.5rem !important;
+    }
     </style>
 """, unsafe_allow_html=True)
+
