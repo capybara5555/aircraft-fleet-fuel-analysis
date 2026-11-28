@@ -1465,4 +1465,20 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
+# ==========================================
+# MOBILE-FRIENDLY DATA MANAGEMENT BAR
+# ==========================================
+with st.expander("⚙️ จัดการข้อมูล (Load Sample Dataset / Delete All Records)", expanded=False):
+    dm_col1, dm_col2 = st.columns(2)
+    with dm_col1:
+        if st.button("📥 Load Sample Dataset", use_container_width=True):
+            load_sample_data()
+            st.success("✅ โหลดข้อมูลตัวอย่าง 12 เที่ยวบินสำเร็จ!")
+            st.rerun()
+    with dm_col2:
+        if st.button("🗑️ Delete All Records", use_container_width=True):
+            delete_all_records()
+            st.warning("🗑️ ลบข้อมูลทั้งหมดออกจากฐานข้อมูลแล้ว")
+            st.rerun()
+
 
