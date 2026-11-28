@@ -1429,11 +1429,27 @@ with st.expander("✏️ แก้ไข หรือ ลบข้อมูล�
 
 st.markdown("""
     <style>
-    /* ซ่อนไอคอน GitHub, ปุ่ม Share และแถบเครื่องมือด้านบนขวา */
-    [data-testid="stToolbar"] {visibility: hidden !important;}
-    .stAppDeployButton {display: none !important;}
-    #MainMenu {visibility: hidden !important;}
-    footer {visibility: hidden !important;}
+    /* ซ่อนแถบ Header ด้านบนทั้งหมด (รวมไอคอน GitHub, ปุ่ม Share, ดาว และเมนู) */
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+    [data-testid="stToolbar"] {
+        display: none !important;
+    }
+    .stAppDeployButton {
+        display: none !important;
+    }
+    #MainMenu {
+        display: none !important;
+    }
+    footer {
+        display: none !important;
+    }
+    /* ปรับระยะขอบด้านบนให้ชิดสวยงามเมื่อซ่อน Header */
+    .block-container {
+        padding-top: 2rem !important;
+    }
     </style>
 """, unsafe_allow_html=True)
+
 
