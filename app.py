@@ -1429,22 +1429,40 @@ with st.expander("แก้ไข หรือ ลบข้อมูลราย
 
 st.markdown("""
     <style>
-    /* ซ่อนแถบ Header และไอคอน GitHub ทั้งบนคอมพิวเตอร์และโทรศัพท์มือถือ */
-    header[data-testid="stHeader"],
-    [data-testid="stHeader"],
+    /* 1. ซ่อนแถบเครื่องมือขวาบนและเมนู */
     [data-testid="stToolbar"],
     [data-testid="stDecoration"],
     .stAppDeployButton,
-    button[kind="header"],
     #MainMenu,
     footer {
         display: none !important;
         visibility: hidden !important;
-        height: 0px !important;
     }
-    .block-container {
-        padding-top: 1.5rem !important;
+
+    /* 2. ซ่อนไอคอน GitHub และป้าย Hosted with Streamlit มุมขวาล่าง (Viewer Badge) */
+    [data-testid="stStatusWidget"],
+    .viewerBadge_container__r5tak,
+    .viewerBadge_link__qRIco,
+    .styles_viewerBadge__CvC9N,
+    a[href*="github.com"],
+    a[href*="streamlit.io"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* 3. เปิดให้ปุ่มเปิด-ปิดแถบเมนูด้านข้าง (Sidebar) ทำงานได้ปกติบน iPhone */
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+        pointer-events: none !important;
+    }
+    button[kind="header"],
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="baseButton-headerNoPadding"] {
+        pointer-events: auto !important;
+        visibility: visible !important;
+        display: flex !important;
     }
     </style>
 """, unsafe_allow_html=True)
+
 
