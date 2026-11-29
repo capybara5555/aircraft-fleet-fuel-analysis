@@ -877,7 +877,7 @@ else:
 
         st.divider()
 
-        st.header("📝 Executive Summary & Operational Insights")
+        st.header("Executive Summary & Operational Insights")
 
         type_mean = (
             filtered.groupby("aircraft_type")["fuel_rate_kg_km"]
@@ -1419,7 +1419,7 @@ with st.expander("แก้ไข หรือ ลบข้อมูลราย
                         selected_id, e_date, e_flight_no, e_ac_type, e_reg,
                         e_origin, e_dest, e_dist, e_time, e_payload, e_manual_fuel
                     )
-                    st.success(f"✅ อัปเดตข้อมูลเที่ยวบิน {e_flight_no.upper()} ({e_origin.upper()} → {e_dest.upper()}) และคำนวณค่า OpenAP ใหม่เรียบร้อยแล้ว!")
+                    st.success(f"อัปเดตข้อมูลเที่ยวบิน {e_flight_no.upper()} ({e_origin.upper()} → {e_dest.upper()}) และคำนวณค่า OpenAP ใหม่เรียบร้อยแล้ว!")
                     st.rerun()
 
             if delete_single:
@@ -1468,17 +1468,17 @@ st.markdown("""
 # ==========================================
 # MOBILE-FRIENDLY DATA MANAGEMENT BAR
 # ==========================================
-with st.expander("⚙️ จัดการข้อมูล (Load Sample Dataset / Delete All Records)", expanded=False):
+with st.expander("Load Sample Dataset / Delete All Records", expanded=False):
     dm_col1, dm_col2 = st.columns(2)
     with dm_col1:
-        if st.button("📥 Load Sample Dataset", use_container_width=True):
+        if st.button("Load Sample Dataset", use_container_width=True):
             load_sample_data()
-            st.success("✅ โหลดข้อมูลตัวอย่าง 12 เที่ยวบินสำเร็จ!")
+            st.success("โหลดข้อมูลตัวอย่าง 12 เที่ยวบินสำเร็จ")
             st.rerun()
     with dm_col2:
-        if st.button("🗑️ Delete All Records", use_container_width=True):
+        if st.button("Delete All Records", use_container_width=True):
             delete_all_records()
-            st.warning("🗑️ ลบข้อมูลทั้งหมดออกจากฐานข้อมูลแล้ว")
+            st.warning("ลบข้อมูลทั้งหมดออกจากฐานข้อมูลแล้ว")
             st.rerun()
 
 
