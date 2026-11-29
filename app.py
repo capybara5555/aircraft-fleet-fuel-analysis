@@ -370,7 +370,7 @@ with st.expander("Enter Flight Information", expanded=True):
 
             flight_number = st.text_input(
                 "Flight Number",
-                placeholder="TG101"
+                placeholder="TVG101"
             )
 
             aircraft_type = st.selectbox(
